@@ -1,59 +1,77 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import projectImg from '@assets/generated_images/project-dashboard.jpg';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import crmErpImg from '@/assets/project-visuals/crm-erp-automation.svg';
+import ecommerceImg from '@/assets/project-visuals/ecommerce-support.svg';
+import financeImg from '@/assets/project-visuals/finance-documents.svg';
+import healthcareImg from '@/assets/project-visuals/healthcare-copilot.svg';
+import manufacturingImg from '@/assets/project-visuals/manufacturing-quality.svg';
+import seafoodImg from '@/assets/project-visuals/seafood-trade.svg';
 
 const projects = [
   {
     title: "AI Seafood Trade Operating System",
-    category: "Platform & Automation",
-    description: "Complete AI-powered trade OS for seafood exporters. Automated customs, pricing intelligence, and predictive buyer matching.",
-    tech: ["React", "Python", "OpenAI", "PostgreSQL", "AWS"],
-    image: projectImg,
+    category: "Seafood Export & Trading",
+    outcome: "One place to manage buyers, prices, papers, and shipments.",
+    description: "A business platform for seafood exporters that helps teams prepare quotes, match buyers with products, create export documents, track shipments, and understand profit margins.",
+    details: ["Find suitable buyers faster", "Prepare export papers with less manual work", "See prices and margins clearly"],
+    tech: ["Next.js", "NestJS", "OpenAI", "PostgreSQL", "AWS"],
+    image: seafoodImg,
   },
   {
-    title: "Healthcare AI Platform",
-    category: "Predictive Machine Learning",
-    description: "Patient outcome prediction and clinical workflow automation for NHS-scale deployments, reducing administrative overhead securely.",
-    tech: ["TypeScript", "FastAPI", "PyTorch", "Terraform"],
-    image: projectImg,
+    title: "Healthcare AI Operations Copilot",
+    category: "Healthcare",
+    outcome: "Less paperwork for healthcare teams.",
+    description: "A support tool that helps collect patient details, organize follow-ups, prepare summaries, route appointments, and give staff clearer daily reports.",
+    details: ["Collect patient information", "Summarize notes for staff", "Track follow-ups and appointments"],
+    tech: ["React", "Python", "LLMs", "MongoDB", "Azure"],
+    image: healthcareImg,
   },
   {
-    title: "Manufacturing Automation",
-    category: "Computer Vision",
-    description: "Computer vision plus robotics orchestration for precision manufacturing lines, achieving a 99.9% fault detection rate in real-time.",
-    tech: ["C++", "TensorFlow", "Edge AI", "Docker"],
-    image: projectImg,
+    title: "Manufacturing Quality Automation",
+    category: "Manufacturing",
+    outcome: "Spot quality issues earlier.",
+    description: "A factory support system that flags product issues, records shift performance, alerts managers, and helps teams take action before small problems become costly.",
+    details: ["Find defects quickly", "Create shift reports", "Alert managers when action is needed"],
+    tech: ["Python", "TensorFlow", "Redis", "Docker", "GCP"],
+    image: manufacturingImg,
   },
   {
-    title: "Enterprise CRM Automation",
-    category: "Agentic AI",
-    description: "AI-enhanced CRM replacing manual sales ops for a 500-person enterprise. Automated data entry, lead scoring, and meeting summarization.",
-    tech: ["Salesforce", "LangChain", "Node.js", "Redis"],
-    image: projectImg,
+    title: "Enterprise CRM & ERP Automation",
+    category: "Professional Services",
+    outcome: "Sales, support, billing, and reports stay updated.",
+    description: "A system that updates customer records, follows up with leads, summarizes calls, keeps billing tasks moving, and syncs information across business tools.",
+    details: ["Prioritize better leads", "Summarize calls and emails", "Keep business records in sync"],
+    tech: ["Node.js", "LangChain", "n8n", "Redis", "APIs"],
+    image: crmErpImg,
   },
   {
-    title: "Recruitment AI Agent",
-    category: "Autonomous Systems",
-    description: "End-to-end hiring automation: CV screening against complex heuristics, automated interview scheduling, and personalised candidate comms.",
-    tech: ["Next.js", "OpenAI", "Pinecone", "Vercel"],
-    image: projectImg,
+    title: "E-commerce Support Intelligence",
+    category: "E-commerce",
+    outcome: "Answer customers faster on WhatsApp and web chat.",
+    description: "A support setup that answers product questions, checks order status, handles returns, warns staff about unhappy customers, and passes important chats to humans.",
+    details: ["WhatsApp and website chatbot", "Order and return updates", "Clear support dashboard"],
+    tech: ["Next.js", "OpenAI", "WhatsApp API", "MongoDB", "Vercel"],
+    image: ecommerceImg,
   },
   {
-    title: "Financial Process Automation",
-    category: "Workflow Automation",
-    description: "Accounts payable and receivable automation cutting finance team overhead by 70%. Intelligent OCR and reconciliation pipelines.",
-    tech: ["Azure", "Python", "React", "Azure Document Intelligence"],
-    image: projectImg,
+    title: "Finance Document Processing",
+    category: "Finance",
+    outcome: "Invoices and files move faster.",
+    description: "A finance tool that reads invoices, pulls out important details, checks them, sends them for approval, and keeps a clean record for audits.",
+    details: ["Read invoices automatically", "Send files for approval", "Keep audit records organized"],
+    tech: ["Python", "Gemini", "PostgreSQL", "Docker", "Azure"],
+    image: financeImg,
   },
 ];
 
 export function FeaturedProjects() {
   return (
-    <section id="projects" className="py-32 bg-background" data-testid="featured-projects-section">
+    <section id="projects" className="bg-background py-28 md:py-32" data-testid="featured-projects-section">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="mb-20">
+        <div className="mb-16 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+          <div>
           <motion.p
-            className="text-primary font-mono text-xs font-semibold uppercase tracking-widest mb-4"
+            className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-primary"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -62,26 +80,37 @@ export function FeaturedProjects() {
             Selected Work
           </motion.p>
           <motion.h2
-            className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground mb-6 max-w-2xl"
+            className="font-serif text-5xl font-semibold leading-[0.94] text-foreground md:text-6xl lg:text-7xl"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6 }}
           >
-            Projects That Move Industries
+            Examples of what we can build for you.
           </motion.h2>
+          </div>
           <motion.p
-            className="text-lg text-secondary-foreground max-w-2xl"
+            className="max-w-2xl text-lg leading-8 text-secondary-foreground"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            From intelligent trade platforms to autonomous AI agents — each project is a production-grade solution built for real enterprise scale.
+            Every project starts with a real business problem: too much manual work, slow replies, scattered data, missed follow-ups, or reports that take hours to prepare.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div
+          className="mb-8 rounded-lg border border-primary/25 bg-primary/5 px-5 py-4 text-sm leading-6 text-secondary-foreground"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, delay: 0.05 }}
+        >
+          <span className="font-semibold text-foreground">Client privacy note:</span> we do not publish live client systems or disclose confidential technology. These examples show the type of solutions we build while protecting client work, data, and business processes.
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, idx) => (
             <motion.div
               key={idx}
@@ -89,32 +118,46 @@ export function FeaturedProjects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="group bg-[#FAF9F6] border border-border rounded-3xl overflow-hidden hover:shadow-clay hover:-translate-y-1 transition-all duration-500 cursor-pointer"
+              className="group overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-clay"
               data-testid={`project-card-${idx}`}
             >
-              <div className="aspect-[16/9] overflow-hidden">
+              <div className="relative aspect-[16/9] overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/55 via-foreground/8 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                  <span className="rounded-full border border-white/25 bg-white/86 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-foreground backdrop-blur">
+                    {project.category}
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 text-white transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </div>
               </div>
               <div className="p-6">
-                <p className="text-primary font-mono text-xs font-semibold uppercase tracking-widest mb-3">
-                  {project.category}
+                <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                  {project.outcome}
                 </p>
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <h3 className="text-xl font-heading font-bold text-foreground leading-tight">
+                <div className="mb-3 flex items-start justify-between gap-4">
+                  <h3 className="font-heading text-2xl font-bold leading-tight text-foreground">
                     {project.title}
                   </h3>
-                  <ArrowUpRight className="w-5 h-5 text-muted-foreground flex-shrink-0 group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300 mt-0.5" />
                 </div>
-                <p className="text-secondary-foreground text-sm leading-relaxed mb-5">
+                <p className="mb-5 text-sm leading-7 text-secondary-foreground">
                   {project.description}
                 </p>
+                <div className="mb-5 space-y-2 border-y border-border py-4">
+                  {project.details.map((detail) => (
+                    <div key={detail} className="flex items-center gap-2 text-sm text-foreground">
+                      <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-primary" />
+                      <span>{detail}</span>
+                    </div>
+                  ))}
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((t) => (
-                    <span key={t} className="text-xs font-mono bg-white border border-border text-secondary-foreground px-3 py-1 rounded-full">
+                    <span key={t} className="rounded-full border border-border bg-background px-3 py-1 font-mono text-xs text-secondary-foreground">
                       {t}
                     </span>
                   ))}

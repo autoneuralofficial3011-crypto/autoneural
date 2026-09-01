@@ -1,4 +1,5 @@
 import { defineConfig, InputTransformerFn } from "orval";
+import fs from "fs";
 import path from "path";
 
 const root = path.resolve(__dirname, "..", "..");
@@ -11,6 +12,24 @@ const titleTransformer: InputTransformerFn = (config) => {
   config.info.title = "Api";
 
   return config;
+};
+
+// Orval emits Zod 4 helpers (`zod.email()`, `zod.int()`), but imports from the
+// bare "zod" specifier, which resolves to the v3 API on zod@3.x. Repoint the
+// generated imports at the v4 subpath, which is also what the rest of the
+// workspace (drizzle-zod schemas, API server) uses.
+const useZodV4Import = (files: string[]) => {
+  for (const file of files) {
+    if (!file.endsWith(".ts")) continue;
+
+    const source = fs.readFileSync(file, "utf8");
+    const patched = source.replace(
+      /(from\s+["'])zod(["'])/g,
+      '$1zod/v4$2',
+    );
+
+    if (patched !== source) fs.writeFileSync(file, patched);
+  }
 };
 
 export default defineConfig({
@@ -41,6 +60,9 @@ export default defineConfig({
     },
   },
   zod: {
+    hooks: {
+      afterAllFilesWrite: useZodV4Import,
+    },
     input: {
       target: "./openapi.yaml",
       override: {

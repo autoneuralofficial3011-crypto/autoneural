@@ -16,18 +16,18 @@ import {
 
 export function Industries() {
   const industries = [
-    { icon: HeartPulse, name: "Healthcare", desc: "Patient data, diagnostics, compliance" },
-    { icon: Factory, name: "Manufacturing", desc: "Quality control, supply chain, robotics" },
-    { icon: ShoppingBag, name: "Retail", desc: "Inventory optimization, demand prediction" },
-    { icon: Landmark, name: "Finance", desc: "Fraud detection, algorithmic trading" },
-    { icon: HardHat, name: "Construction", desc: "Site monitoring, safety analytics" },
-    { icon: Truck, name: "Logistics", desc: "Route optimization, fleet management" },
-    { icon: Utensils, name: "Hospitality", desc: "Dynamic pricing, customer service agents" },
-    { icon: GraduationCap, name: "Education", desc: "Personalized learning, admin automation" },
-    { icon: Building2, name: "Government", desc: "Public service delivery, document processing" },
-    { icon: Ship, name: "Seafood Export", desc: "Trade OS, pricing intel, global customs" },
-    { icon: Home, name: "Real Estate", desc: "Market prediction, property valuation" },
-    { icon: Car, name: "Automotive", desc: "Connected vehicles, production efficiency" }
+    { icon: HeartPulse, name: "Healthcare", desc: "Appointments, records, follow-ups" },
+    { icon: Factory, name: "Manufacturing", desc: "Quality checks and factory reports" },
+    { icon: ShoppingBag, name: "Retail", desc: "Orders, stock, customer support" },
+    { icon: Landmark, name: "Finance", desc: "Invoices, approvals, risk checks" },
+    { icon: HardHat, name: "Construction", desc: "Site updates and safety records" },
+    { icon: Truck, name: "Logistics", desc: "Routes, shipments, delivery tracking" },
+    { icon: Utensils, name: "Hospitality", desc: "Bookings, pricing, guest support" },
+    { icon: GraduationCap, name: "Education", desc: "Student support and admin work" },
+    { icon: Building2, name: "Government", desc: "Forms, files, public requests" },
+    { icon: Ship, name: "Seafood Export", desc: "Buyers, pricing, export documents" },
+    { icon: Home, name: "Real Estate", desc: "Leads, listings, property reports" },
+    { icon: Car, name: "Automotive", desc: "Production, service, customer updates" }
   ];
 
   return (

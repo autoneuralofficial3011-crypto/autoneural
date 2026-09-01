@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
+    "dev": "pnpm --filter \"@workspace/autoneural\" dev",
+    "dev:api": "pnpm --filter \"@workspace/api-server\" dev",
+    "dev:all": "pnpm -r --parallel --if-present run dev",
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
     "typecheck:libs": "tsc --build",
@@ -13,6 +16,7 @@
     "@replit/connectors-sdk": "^0.4.1"
   },
   "devDependencies": {
+    "@tailwindcss/oxide-darwin-arm64": "4.3.3",
     "prettier": "^3.9.6",
     "typescript": "~5.9.3"
   }

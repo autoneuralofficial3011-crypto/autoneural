@@ -1,0 +1,34 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#201714"/>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g transform="translate(130 82)">
+    <rect x="0" y="42" width="292" height="420" rx="26" fill="#2B211D" stroke="#5D4032"/>
+    <path d="M58 114h176M58 162h116M58 210h152M58 306h176M58 354h96" stroke="#F3D6B5" stroke-width="12" stroke-linecap="round" opacity=".72"/>
+    <rect x="58" y="246" width="176" height="32" rx="12" fill="#DB6A26" opacity=".85"/>
+    <circle cx="234" cy="382" r="34" fill="#7CE7CA"/>
+    <path d="M218 382l11 12 24-29" stroke="#201714" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M212 42V0l80 80h-42c-21 0-38-17-38-38z" fill="#3B2A24"/>
+  </g>
+  <g transform="translate(500 146)">
+    <rect width="232" height="318" rx="24" fill="#2B211D" stroke="#5D4032"/>
+    <circle cx="116" cy="88" r="46" fill="#3B2A24"/>
+    <path d="M94 90h44M116 68v44" stroke="#DB6A26" stroke-width="10" stroke-linecap="round"/>
+    <path d="M54 176h124M54 218h96M54 260h142" stroke="#F3D6B5" stroke-width="12" stroke-linecap="round" opacity=".72"/>
+  </g>
+  <g transform="translate(822 92)">
+    <rect width="250" height="410" rx="26" fill="#2B211D" stroke="#5D4032"/>
+    <path d="M48 92h154M48 142h110M48 192h140" stroke="#F3D6B5" stroke-width="12" stroke-linecap="round" opacity=".72"/>
+    <rect x="48" y="252" width="154" height="76" rx="18" fill="#3B2A24"/>
+    <path d="M78 290h92" stroke="#7CE7CA" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="206" cy="348" r="26" fill="#DB6A26"/>
+    <path d="M194 348l8 9 18-22" stroke="#201714" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M426 294h62M742 294h66" stroke="#7CE7CA" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 16"/>
+  <defs>
+    <radialGradient id="bg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(754 202) rotate(136) scale(680 502)">
+      <stop stop-color="#5D4032"/>
+      <stop offset=".55" stop-color="#2B211D"/>
+      <stop offset="1" stop-color="#201714"/>
+    </radialGradient>
+  </defs>
+</svg>

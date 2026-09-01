@@ -120,7 +120,33 @@ globalThis.__dirname = __bannerPath.dirname(globalThis.__filename);
   });
 }
 
-buildAll().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+/**
+ * Second output: a fully self-contained CommonJS bundle of the bare Express
+ * app, consumed by the Vercel serverless function in `/api`.
+ *
+ * It is CJS because @vercel/node compiles functions to CommonJS, and `require()`
+ * of an ESM file throws ERR_REQUIRE_ESM. Nothing is externalised except native
+ * addons, so the function never depends on module resolution inside Vercel's
+ * pnpm workspace layout.
+ */
+async function buildServerless() {
+  await esbuild({
+    entryPoints: [path.resolve(artifactDir, "src/app.ts")],
+    platform: "node",
+    bundle: true,
+    format: "cjs",
+    outfile: path.resolve(artifactDir, "dist/app.cjs"),
+    logLevel: "info",
+    sourcemap: "linked",
+    // pino-pretty is only loaded outside production; excluding it keeps the
+    // bundle free of thread-stream's worker-file lookups.
+    external: ["*.node", "pino-pretty"],
+  });
+}
+
+buildAll()
+  .then(buildServerless)
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });

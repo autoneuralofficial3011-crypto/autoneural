@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 
 export function WhyAutoneural() {
   const comparisons = [
-    { old: "Manual Repetitive Work", new: "Autonomous AI Agents" },
-    { old: "Months of Development", new: "Weeks to Deployment" },
-    { old: "Reactive Reporting", new: "Predictive Intelligence" },
-    { old: "Disconnected Systems", new: "Unified Ecosystems" },
-    { old: "Generic SaaS Subscriptions", new: "Purpose-Built Solutions" }
+    { old: "Repeated manual tasks", new: "Work done automatically" },
+    { old: "Long software projects", new: "Useful tools launched faster" },
+    { old: "Reports after the problem", new: "Clear updates while work happens" },
+    { old: "Apps that do not talk", new: "Connected tools and data" },
+    { old: "One-size-fits-all software", new: "Built around your business" }
   ];
 
   return (
@@ -31,7 +31,7 @@ export function WhyAutoneural() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              Traditional software solves yesterday's problems. We build intelligent systems designed to adapt to tomorrow.
+              Most businesses do not need more complicated software. They need tools that remove delays, reduce mistakes, and make daily work easier.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -57,8 +57,8 @@ export function WhyAutoneural() {
           >
             <div className="space-y-8">
               <div className="flex justify-between text-xs font-mono font-bold tracking-widest uppercase border-b border-white/10 pb-4">
-                <span className="text-gray-500">Traditional Software</span>
-                <span className="text-primary text-right">Autoneural AI</span>
+                <span className="text-gray-500">The usual way</span>
+                <span className="text-primary text-right">With Autoneural</span>
               </div>
               
               {comparisons.map((row, idx) => (
