@@ -1,11 +1,22 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation } from 'wouter';
 import { Menu, X } from 'lucide-react';
-import logoPath from '@assets/Screenshot_2026-07-24_at_17.10.40_1785394019308.png';
+import logoPath from '@assets/autoneural_logo.webp';
+
+const navLinks = [
+  { name: 'Aivora', href: '/aivora', highlight: true },
+  { name: 'Services', href: '/services' },
+  { name: 'Web Development', href: '/website-development' },
+  { name: 'AI Chatbots', href: '/ai-chatbots' },
+  { name: 'Industries', href: '/industries' },
+  { name: 'About', href: '/about' },
+];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,65 +26,78 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Industries', href: '#industries' },
-    { name: 'About', href: '#about' },
-    { name: 'Insights', href: '#insights' },
-    { name: 'Careers', href: '#careers' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location]);
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'
+        className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+          scrolled ? 'py-3' : 'py-6'
         }`}
         data-testid="navbar"
       >
-        <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3 group" data-testid="link-home">
-            <img 
-              src={logoPath} 
-              alt="Autoneural Logo" 
-              className="w-10 h-10 object-contain rounded-full bg-white shadow-sm"
+        <div className="mx-auto flex w-[calc(100%-2rem)] max-w-7xl items-center justify-between rounded-full border border-border/80 bg-card/82 px-4 py-2.5 shadow-clay backdrop-blur-xl md:px-6">
+          <Link href="/" className="group flex min-w-0 items-center gap-3" data-testid="link-home">
+            <img
+              src={logoPath}
+              alt="Autoneural"
+              width={36}
+              height={36}
+              fetchPriority="high"
+              decoding="async"
+              className="h-9 w-9 rounded-full bg-white object-contain shadow-sm ring-1 ring-border"
             />
-            <span className="font-heading font-bold tracking-tight text-xl text-primary">
-              AUTONEURAL
+            <span className="hidden font-heading text-lg font-semibold tracking-tight text-foreground sm:inline">
+              Autoneural
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8" data-testid="nav-desktop">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors relative group"
-                data-testid={`link-${link.name.toLowerCase()}`}
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7" data-testid="nav-desktop">
+            {navLinks.map((link) => {
+              const isActive = location === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`group relative whitespace-nowrap text-sm font-medium transition-colors ${
+                    isActive ? 'text-foreground' : 'text-secondary-foreground hover:text-foreground'
+                  }`}
+                  data-testid={`link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {link.name}
+                  {link.highlight && !isActive && (
+                    <span className="ml-1.5 inline-block rounded-full bg-aivora/15 px-1.5 py-0.5 align-middle font-mono text-[0.55rem] font-bold uppercase tracking-[0.1em] text-aivora-deep">
+                      New
+                    </span>
+                  )}
+                  <span
+                    className={`absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary transition-opacity duration-300 ${
+                      isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="hidden lg:block">
-            <a
-              href="#contact"
-              className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 inline-block"
+            <Link
+              href="/contact"
+              className="inline-block whitespace-nowrap rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
               data-testid="button-book-consultation"
             >
-              Book a Consultation
-            </a>
+              Get in touch
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
           <button
-            className="lg:hidden text-foreground p-2"
+            className="rounded-full border border-border bg-background p-2 text-foreground lg:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
             data-testid="button-mobile-menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -89,30 +113,30 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-white pt-24 px-6 pb-6 lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 overflow-y-auto bg-background px-6 pb-6 pt-24 lg:hidden"
             data-testid="mobile-drawer"
           >
-            <nav className="flex flex-col gap-6 text-center mt-8">
+            <nav className="mt-8 flex flex-col gap-6 text-center">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  className="text-2xl font-heading font-medium text-foreground hover:text-primary transition-colors"
+                  className="font-heading text-2xl font-medium text-foreground transition-colors hover:text-primary"
                   onClick={() => setMobileMenuOpen(false)}
-                  data-testid={`mobile-link-${link.name.toLowerCase()}`}
+                  data-testid={`mobile-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
               <div className="mt-8">
-                <a
-                  href="#contact"
-                  className="bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium shadow-sm w-full inline-block"
+                <Link
+                  href="/contact"
+                  className="inline-block w-full rounded-full bg-foreground px-8 py-4 text-lg font-medium text-background shadow-sm"
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid="mobile-button-book-consultation"
                 >
-                  Book a Consultation
-                </a>
+                  Get in touch
+                </Link>
               </div>
             </nav>
           </motion.div>

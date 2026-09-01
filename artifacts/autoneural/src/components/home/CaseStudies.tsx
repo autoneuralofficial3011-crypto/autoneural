@@ -5,23 +5,23 @@ export function CaseStudies() {
     {
       metric: "80%",
       label: "Reduction in Manual Work",
-      project: "Healthcare AI Platform",
-      challenge: "High administrative burden tracking patient outcomes across thousands of records daily.",
-      solution: "Deployed a secure predictive NLP system to automate clinical coding and extraction."
+      project: "Healthcare Admin Assistant",
+      challenge: "Staff were spending too much time reading records, preparing notes, and organizing patient follow-ups.",
+      solution: "We built a secure assistant that prepares summaries, organizes tasks, and helps staff move faster."
     },
     {
       metric: "5×",
       label: "Faster Processing",
-      project: "Financial Process Automation",
-      challenge: "Finance team struggling with backlogs due to manual invoice reconciliation.",
-      solution: "End-to-end OCR and rule-based workflow pipelines handling AP/AR autonomously."
+      project: "Finance Paperwork Automation",
+      challenge: "Invoices and payment files were waiting in queues because every detail had to be checked by hand.",
+      solution: "We built a tool that reads documents, checks key details, and sends files to the right person."
     },
     {
       metric: "92%",
       label: "Customer Satisfaction",
       project: "Enterprise CRM Automation",
-      challenge: "Sales team missing quota due to time spent maintaining CRM data.",
-      solution: "Agentic AI assistant handling data entry, scheduling, and meeting debriefs seamlessly."
+      challenge: "Sales teams were losing time updating customer records instead of speaking with prospects.",
+      solution: "We automated updates, follow-ups, meeting notes, and reminders so the team could focus on selling."
     }
   ];
 

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useListStats } from '@workspace/api-client-react';
+import { contentQueryOptions, fallbackStats, withFallback } from '@/lib/content-fallbacks';
 
 function Counter({ end, suffix = "", duration = 2 }: { end: number, suffix?: string, duration?: number }) {
   const [count, setCount] = useState(0);
@@ -7,28 +9,28 @@ function Counter({ end, suffix = "", duration = 2 }: { end: number, suffix?: str
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   useEffect(() => {
-    if (isInView) {
-      let startTime: number;
-      let animationFrame: number;
+    if (!isInView) return;
 
-      const animate = (timestamp: number) => {
-        if (!startTime) startTime = timestamp;
-        const progress = (timestamp - startTime) / (duration * 1000);
-        
-        if (progress < 1) {
-          // easeOutQuart
-          const easeOut = 1 - Math.pow(1 - progress, 4);
-          setCount(Math.floor(end * easeOut));
-          animationFrame = requestAnimationFrame(animate);
-        } else {
-          setCount(end);
-        }
-      };
+    let startTime: number;
+    let animationFrame: number;
 
-      animationFrame = requestAnimationFrame(animate);
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = (timestamp - startTime) / (duration * 1000);
 
-      return () => cancelAnimationFrame(animationFrame);
-    }
+      if (progress < 1) {
+        // easeOutQuart
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+        setCount(Math.floor(end * easeOut));
+        animationFrame = requestAnimationFrame(animate);
+      } else {
+        setCount(end);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationFrame);
   }, [isInView, end, duration]);
 
   return (
@@ -39,14 +41,8 @@ function Counter({ end, suffix = "", duration = 2 }: { end: number, suffix?: str
 }
 
 export function Statistics() {
-  const stats = [
-    { value: 120, suffix: "+", label: "Projects Delivered" },
-    { value: 40, suffix: "+", label: "Enterprise Clients" },
-    { value: 12, suffix: "", label: "Countries Served" },
-    { value: 2, suffix: "M+", label: "Processes Automated" },
-    { value: 500, suffix: "K+", label: "Hours Saved" },
-    { value: 98, suffix: "%", label: "Customer Satisfaction" },
-  ];
+  const { data } = useListStats(contentQueryOptions);
+  const stats = withFallback(data, fallbackStats);
 
   return (
     <section className="py-24 bg-muted" data-testid="statistics-section">
@@ -54,7 +50,7 @@ export function Statistics() {
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {stats.map((stat, index) => (
             <motion.div
-              key={index}
+              key={stat.key}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}

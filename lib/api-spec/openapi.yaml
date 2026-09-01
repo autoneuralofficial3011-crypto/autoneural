@@ -10,6 +10,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: leads
+    description: Website enquiries and newsletter sign-ups
+  - name: content
+    description: Site content served from the database
 paths:
   /healthz:
     get:
@@ -24,6 +28,176 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /leads:
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Submit a project enquiry
+      description: >
+        Accepts an enquiry captured by one of the website contact forms and
+        emails it to the Autoneural inbox. No database is involved.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Enquiry stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadAccepted"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorBody"
+
+  /subscribers:
+    post:
+      operationId: createSubscriber
+      tags: [leads]
+      summary: Subscribe to the newsletter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriberInput"
+      responses:
+        "201":
+          description: Subscribed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriberAccepted"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorBody"
+
+  /testimonials:
+    get:
+      operationId: listTestimonials
+      tags: [content]
+      summary: Published client testimonials
+      responses:
+        "200":
+          description: Testimonials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Testimonial"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [content]
+      summary: Delivered projects and case studies
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by project category, e.g. "website" or "chatbot".
+        - name: featured
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Only return featured projects.
+      responses:
+        "200":
+          description: Projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /stats:
+    get:
+      operationId: listStats
+      tags: [content]
+      summary: Headline numbers used by the animated counters
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Stat"
+
+  /faqs:
+    get:
+      operationId: listFaqs
+      tags: [content]
+      summary: Frequently asked questions
+      parameters:
+        - name: topic
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by topic, e.g. "general", "website", "chatbot".
+      responses:
+        "200":
+          description: FAQs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Faq"
+
+  /services:
+    get:
+      operationId: listServices
+      tags: [content]
+      summary: Service catalogue
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+
+  /posts:
+    get:
+      operationId: listPosts
+      tags: [content]
+      summary: Published insight articles
+      responses:
+        "200":
+          description: Posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +208,252 @@ components:
       required:
         - status
 
+    ApiErrorBody:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              message:
+                type: string
+            required:
+              - path
+              - message
+      required:
+        - error
+
+    LeadInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        company:
+          type: string
+          maxLength: 160
+        email:
+          type: string
+          format: email
+          maxLength: 200
+        phone:
+          type: string
+          minLength: 6
+          maxLength: 24
+        service:
+          type: string
+          minLength: 2
+          maxLength: 120
+        message:
+          type: string
+          minLength: 10
+          maxLength: 4000
+        source:
+          type: string
+          maxLength: 80
+      required:
+        - name
+        - email
+        - phone
+        - service
+        - message
+
+    LeadAccepted:
+      type: object
+      properties:
+        reference:
+          type: string
+          description: Short reference the visitor can quote, e.g. "AN-M4K2X1".
+        receivedAt:
+          type: string
+          format: date-time
+        delivered:
+          type: boolean
+          description: Whether the enquiry email was sent successfully.
+      required:
+        - reference
+        - receivedAt
+        - delivered
+
+    SubscriberInput:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 200
+        source:
+          type: string
+          maxLength: 80
+      required:
+        - email
+
+    SubscriberAccepted:
+      type: object
+      properties:
+        email:
+          type: string
+        delivered:
+          type: boolean
+      required:
+        - email
+        - delivered
+
+    Testimonial:
+      type: object
+      properties:
+        id:
+          type: integer
+        quote:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        company:
+          type: string
+        result:
+          type: string
+          nullable: true
+        rating:
+          type: integer
+      required:
+        - id
+        - quote
+        - name
+        - role
+        - company
+        - rating
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        client:
+          type: string
+        industry:
+          type: string
+        category:
+          type: string
+        summary:
+          type: string
+        outcome:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        featured:
+          type: boolean
+      required:
+        - id
+        - slug
+        - title
+        - client
+        - industry
+        - category
+        - summary
+        - outcome
+        - tags
+        - featured
+
+    Stat:
+      type: object
+      properties:
+        id:
+          type: integer
+        key:
+          type: string
+        label:
+          type: string
+        value:
+          type: integer
+        suffix:
+          type: string
+      required:
+        - id
+        - key
+        - label
+        - value
+        - suffix
+
+    Faq:
+      type: object
+      properties:
+        id:
+          type: integer
+        topic:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+      required:
+        - id
+        - topic
+        - question
+        - answer
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        category:
+          type: string
+        featured:
+          type: boolean
+      required:
+        - id
+        - slug
+        - name
+        - description
+        - icon
+        - category
+        - featured
+
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        excerpt:
+          type: string
+        category:
+          type: string
+        readMinutes:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - slug
+        - title
+        - excerpt
+        - category
+        - readMinutes
+        - publishedAt

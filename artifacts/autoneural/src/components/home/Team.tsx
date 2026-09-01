@@ -1,21 +1,25 @@
 import { motion } from 'framer-motion';
-import founderPhoto from '@assets/ChatGPT_Image_Jul_24,_2026,_05_05_03_PM_1785394829255.png';
-import ctoPhoto from '@assets/priyanshu_maity_personal_branding_portrait_1785394829258.jpg';
+import founderPhoto from '@assets/palash_lochan_mahana_founder_portrait.webp';
+import ctoPhoto from '@assets/priyanshu_maity_cto_portrait.webp';
 
 const founders = [
   {
-    name: "Arjun Sharma",
+    name: "Palash Lochan Mahana",
     role: "Founder & Chief Marketing Officer",
-    bio: "A visionary entrepreneur with a decade of experience bridging cutting-edge AI research and real-world enterprise deployment. Arjun has led go-to-market strategy for AI products across healthcare, finance, and logistics.",
+    bio: "Palash helps businesses understand where AI can create real value, shape the right offer, and turn ideas into clear product and growth plans.",
     image: founderPhoto,
-    linkedin: "#",
+    // Square studio shot — centring keeps the face and the desk in frame.
+    imagePosition: "object-center",
+    linkedin: "https://www.linkedin.com/in/palash-lochan-mahana-9b274330a/",
   },
   {
     name: "Priyanshu Maity",
-    role: "Co-Founder & Chief Technology Officer",
-    bio: "Full-stack AI engineer and systems architect with deep expertise in large language models, distributed infrastructure, and enterprise-grade automation pipelines. Priyanshu leads all technical strategy and product engineering at Autoneural.",
+    role: "Chief Technology Officer",
+    bio: "Priyanshu leads product engineering at Autoneural, building reliable AI tools, automations, dashboards, and custom software for business teams.",
     image: ctoPhoto,
-    linkedin: "#",
+    // Tall portrait — anchor to the top so the head is never cropped.
+    imagePosition: "object-top",
+    linkedin: "https://www.linkedin.com/in/priyanshumaity/",
   },
 ];
 
@@ -42,7 +46,7 @@ export function Team() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Built by engineers and operators who have lived the enterprise AI challenge firsthand.
+            A hands-on team focused on building practical systems that business owners and teams can actually use.
           </motion.p>
         </div>
 
@@ -62,8 +66,12 @@ export function Team() {
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={member.image}
-                  alt={member.name}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  alt={`${member.name}, ${member.role} at Autoneural`}
+                  width={1254}
+                  height={1254}
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full h-full object-cover ${member.imagePosition} group-hover:scale-105 transition-transform duration-700`}
                 />
               </div>
 

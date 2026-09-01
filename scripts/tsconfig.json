@@ -2,7 +2,8 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src",
+    // No rootDir: these scripts are run with tsx and typechecked only, and
+    // prerender-seo.ts intentionally imports the site's SEO config.
     "types": ["node"]
   },
   "include": ["src"]

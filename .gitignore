@@ -47,3 +47,21 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Vercel
+.vercel
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Deployment packages (regenerate with: pnpm --filter @workspace/scripts run build:hostinger)
+deploy/hostinger/out/
+deploy/hostinger/*.zip
+artifacts/autoneural-hostinger-upload.zip
+artifacts/autoneural/autoneural-hostinger-upload.zip
+artifacts/autoneural/design-qa-*.png
+
+# Local-only Claude Code settings (launch.json is shared, settings.local.json is not)
+.claude/settings.local.json

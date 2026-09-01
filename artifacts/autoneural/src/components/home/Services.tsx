@@ -1,49 +1,36 @@
 import { motion } from 'framer-motion';
-import { 
-  Lightbulb, 
-  Bot, 
-  Workflow, 
-  Code, 
-  Database, 
-  Unplug, 
-  Sparkles, 
-  BrainCircuit, 
-  Cloud, 
-  LineChart, 
-  Cpu, 
-  Blocks 
-} from 'lucide-react';
+import { Link } from 'wouter';
+import { ArrowUpRight } from 'lucide-react';
+import { useListServices } from '@workspace/api-client-react';
+import { contentQueryOptions, fallbackServices, withFallback } from '@/lib/content-fallbacks';
+import { serviceIcon } from '@/lib/service-icons';
+
+/** Featured services link through to their own page. */
+const serviceLinks: Record<string, string> = {
+  aivora: '/aivora',
+  'website-development': '/website-development',
+  chatbots: '/ai-chatbots',
+  'ai-agents': '/ai-chatbots',
+};
 
 export function Services() {
-  const services = [
-    { icon: Lightbulb, name: "AI Consulting", desc: "Strategic AI roadmaps for enterprise transformation" },
-    { icon: Bot, name: "AI Agent Development", desc: "Autonomous AI agents that work 24/7" },
-    { icon: Workflow, name: "Business Process Automation", desc: "End-to-end workflow automation" },
-    { icon: Code, name: "Enterprise Software", desc: "Bespoke platforms built to scale" },
-    { icon: Database, name: "Custom CRM & ERP", desc: "Systems designed around your workflow" },
-    { icon: Unplug, name: "Workflow Automation", desc: "Connect every tool in your stack" },
-    { icon: Sparkles, name: "Generative AI Solutions", desc: "LLMs and gen-AI embedded in your products" },
-    { icon: BrainCircuit, name: "Machine Learning", desc: "Predictive models built on your data" },
-    { icon: Cloud, name: "Cloud Architecture", desc: "Scalable, secure cloud-native infrastructure" },
-    { icon: LineChart, name: "Data Engineering", desc: "Pipelines that turn raw data into insight" },
-    { icon: Cpu, name: "MLOps", desc: "Production ML that actually stays in production" },
-    { icon: Blocks, name: "AI Integration", desc: "Connect AI to your existing systems seamlessly" }
-  ];
+  const { data } = useListServices(undefined, contentQueryOptions);
+  const services = withFallback(data, fallbackServices);
 
   return (
     <section id="services" className="py-24 bg-background" data-testid="services-section">
       <div className="container mx-auto px-6 md:px-12">
         <div className="mb-16">
-          <motion.h2 
+          <motion.h2
             className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6 }}
           >
-            What We Build
+            What We Can Help With
           </motion.h2>
-          <motion.div 
+          <motion.div
             className="w-20 h-1 bg-primary rounded-full"
             initial={{ width: 0 }}
             whileInView={{ width: 80 }}
@@ -53,27 +40,61 @@ export function Services() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="bg-white p-8 rounded-2xl border border-border shadow-sm hover:shadow-clay hover:-translate-y-1 transition-all duration-300 group"
-              data-testid={`service-card-${index}`}
-            >
-              <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center mb-6 group-hover:bg-primary/10 transition-colors">
-                <service.icon className="text-primary" size={24} />
-              </div>
-              <h3 className="text-xl font-heading font-semibold text-foreground mb-3">
-                {service.name}
-              </h3>
-              <p className="text-secondary-foreground text-sm leading-relaxed">
-                {service.desc}
-              </p>
-            </motion.div>
-          ))}
+          {services.map((service, index) => {
+            const Icon = serviceIcon(service.icon);
+            const href = serviceLinks[service.slug];
+
+            const card = (
+              <>
+                <div
+                  className={`mb-6 flex h-12 w-12 items-center justify-center rounded-xl transition-colors ${
+                    service.featured
+                      ? 'bg-primary/12 text-primary'
+                      : 'bg-muted text-primary group-hover:bg-primary/10'
+                  }`}
+                >
+                  <Icon size={24} />
+                </div>
+                <h3 className="mb-3 flex items-center gap-2 font-heading text-xl font-semibold text-foreground">
+                  {service.name}
+                  {href && (
+                    <ArrowUpRight
+                      size={17}
+                      className="text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+                    />
+                  )}
+                </h3>
+                <p className="text-sm leading-relaxed text-secondary-foreground">
+                  {service.description}
+                </p>
+              </>
+            );
+
+            const className = `group block rounded-2xl border p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-clay ${
+              service.featured
+                ? 'border-primary/30 bg-white'
+                : 'border-border bg-white'
+            }`;
+
+            return (
+              <motion.div
+                key={service.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: (index % 4) * 0.05 }}
+                data-testid={`service-card-${index}`}
+              >
+                {href ? (
+                  <Link href={href} className={className}>
+                    {card}
+                  </Link>
+                ) : (
+                  <div className={className}>{card}</div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

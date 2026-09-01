@@ -1,0 +1,39 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#0D1D22"/>
+  <path d="M0 0h1200v675H0z" fill="url(#bg)"/>
+  <g opacity=".18">
+    <path d="M70 170c170 28 245 124 390 112 154-13 216-142 385-126 116 11 197 82 285 160" stroke="#8ADDC9" stroke-width="3"/>
+    <path d="M102 458c150-93 250-78 354-33 155 68 254 57 392-50 85-67 168-90 272-61" stroke="#DB8C4A" stroke-width="3"/>
+  </g>
+  <g transform="translate(96 92)">
+    <rect width="445" height="414" rx="22" fill="#102B31" stroke="#2A6570"/>
+    <rect x="30" y="30" width="385" height="58" rx="14" fill="#173D44"/>
+    <circle cx="61" cy="59" r="15" fill="#DB6A26"/>
+    <rect x="92" y="49" width="210" height="10" rx="5" fill="#B7DCD4" opacity=".7"/>
+    <rect x="30" y="122" width="175" height="122" rx="18" fill="#13343B"/>
+    <path d="M58 207c37-52 78-72 124-62" stroke="#7CE7CA" stroke-width="8" stroke-linecap="round"/>
+    <path d="M74 191c31 4 65 16 98 37" stroke="#DB6A26" stroke-width="8" stroke-linecap="round"/>
+    <rect x="232" y="122" width="183" height="122" rx="18" fill="#13343B"/>
+    <path d="M261 213h124M261 185h92M261 157h139" stroke="#B7DCD4" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+    <rect x="30" y="276" width="385" height="92" rx="18" fill="#13343B"/>
+    <path d="M66 331c47-42 88-41 125 0 44 48 92 49 145 0" stroke="#7CE7CA" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(656 120)">
+    <rect x="0" y="260" width="395" height="88" rx="14" fill="#11282E" stroke="#2A6570"/>
+    <path d="M42 260v-72h178l54 72" fill="#173D44"/>
+    <path d="M72 205h103M72 231h137" stroke="#8ADDC9" stroke-width="10" stroke-linecap="round" opacity=".65"/>
+    <path d="M274 260h82l-18-50h-83l19 50z" fill="#DB6A26" opacity=".85"/>
+    <circle cx="98" cy="363" r="38" fill="#0D1D22" stroke="#8ADDC9" stroke-width="12"/>
+    <circle cx="306" cy="363" r="38" fill="#0D1D22" stroke="#8ADDC9" stroke-width="12"/>
+    <path d="M58 160c88-64 184-92 287-83" stroke="#E7C89D" stroke-width="4" stroke-dasharray="10 16" opacity=".8"/>
+    <circle cx="60" cy="160" r="10" fill="#DB6A26"/>
+    <circle cx="345" cy="77" r="10" fill="#7CE7CA"/>
+  </g>
+  <defs>
+    <radialGradient id="bg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(780 120) rotate(120) scale(740 520)">
+      <stop stop-color="#1F6A64"/>
+      <stop offset=".55" stop-color="#123037"/>
+      <stop offset="1" stop-color="#0D1D22"/>
+    </radialGradient>
+  </defs>
+</svg>
